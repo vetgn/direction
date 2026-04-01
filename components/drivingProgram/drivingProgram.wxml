@@ -1,0 +1,38 @@
+<view class="main">
+	<view
+	 class="item {{activeIndex === item.indexId ? 'active' : ''}}"
+	 wx:for="{{routes}}"
+	 wx:key="indexId"
+	 data-index-id="{{item.indexId}}"
+	 bind:tap="changeRoute"
+	>
+		<!-- <block wx:if="{{item.indexId !== routes.length -1}}"> -->
+		<view class="item-title">{{item.tags}}</view>
+		<view class="item-duration">{{item.duration}}</view>
+		<view class="item-content">
+			<text>{{item.distance}}</text>
+			<view class="traffic-light">
+				<image
+				 wx:if="{{activeIndex !== item.indexId }}"
+				 class='icon'
+				 src="{{prefixUrl + 'icon/icon_8fa1464611e04bad8185aa5da28e189a_traffic.png'}}"
+				 mode="aspectFit"
+				/>
+				<image
+				 wx:else
+				 class='icon'
+				 src="{{prefixUrl + 'icon/icon_c9516adb7a41421087d6aaea1b3ebb83_traffic-a.png'}}"
+				 mode="aspectFit"
+				/>
+				<view>{{item.traffic_light_count}}</view>
+			</view>
+		</view>
+		<!-- </block> -->
+		<!-- <block wx:else>
+			<view class="item-title">{{item.tags}}</view>
+			<view class="item-duration">{{item.fare}}</view>
+			<view class="item-content">超优惠</view>
+		</block> -->
+	</view>
+</view>
+

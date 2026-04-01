@@ -1,0 +1,367 @@
+/* packageA/pages/direction/direction.wxss */
+
+page {
+	height: 100vh;
+	width: 100vw;
+	box-sizing: border-box;
+}
+
+.map {
+	height: 100%;
+	width: 100%;
+}
+
+.main {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	pointer-events: none;
+	display: flex;
+	flex-direction: column;
+
+	&.transparent {
+		background-color: transparent;
+	}
+
+	/* 导航栏 */
+	.nav-bar {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		position: relative;
+		height: 64rpx;
+		padding: 0 30rpx;
+		flex-shrink: 0;
+		background-color: #fff;
+		// 导航栏图标
+		.back {
+			width: 100rpx;
+			height: 100%;
+			display: flex;
+			align-items: center;
+			justify-content: flex-start;
+			pointer-events: auto;
+
+			// 导航栏图标
+			.icon {
+				width: 35rpx;
+				height: 35rpx;
+			}
+		}
+
+		.nav-bar-center {
+			line-height: 64rpx;
+			color: #121139;
+			font-size: 32rpx;
+			max-width: 50%;
+			overflow: hidden;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+			position: absolute;
+			left: 50%;
+			transform: translateX(-50%);
+		}
+
+		&.transparent {
+			background-color: transparent;
+		}
+	}
+
+	.top {
+		width: 100%;
+		pointer-events: auto;
+		display: flow-root;
+		box-sizing: border-box;
+		background: #fff;
+	}
+
+	.middle {
+		flex: 1;
+		width: 100%;
+		box-sizing: border-box;
+
+		.mask {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			background-color: #f5f6f8;
+			height: 100%;
+			width: 100%;
+		}
+	}
+
+	.flush {
+		position: absolute;
+		bottom: 380rpx;
+		right: 40rpx;
+		width: 80rpx;
+		height: 80rpx;
+		border-radius: 10rpx;
+		background-color: #fff;
+		pointer-events: auto;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+	.location {
+		position: absolute;
+		bottom: 280rpx;
+		right: 40rpx;
+		width: 80rpx;
+		height: 80rpx;
+		border-radius: 10rpx;
+		background-color: #fff;
+		pointer-events: auto;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+
+		.circle1 {
+			width: 40rpx;
+			height: 40rpx;
+			background-color: #000;
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+
+			.circle2 {
+				width: 32rpx;
+				height: 32rpx;
+				background-color: #fff;
+				border-radius: 50%;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+
+				.circle3 {
+					width: 20rpx;
+					height: 20rpx;
+					background-color: #000;
+					border-radius: 50%;
+					display: flex;
+					align-items: center;
+					justify-content: center;
+				}
+			}
+		}
+	}
+
+	.bottom-mask {
+		position: absolute;
+		bottom: 200rpx;
+		left: 0;
+		right: 0;
+		height: 50rpx;
+		background: linear-gradient(
+			to top,
+			rgba(245, 246, 248, 1) 0%,
+			rgba(245, 246, 248, 0.9) 20%,
+			rgba(245, 246, 248, 0) 100%
+		);
+		pointer-events: none;
+	}
+
+	.bottom {
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		height: 200rpx;
+		background-color: #f5f6f8;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+
+		.driving {
+			position: absolute;
+			width: 95%;
+			height: 150rpx;
+			top: -50rpx;
+			box-sizing: border-box;
+		}
+		.walking {
+			position: absolute;
+			width: 95%;
+			height: 140rpx;
+			top: -50rpx;
+			background-color: #fff;
+			border-radius: 14rpx;
+			padding: 20rpx;
+			box-sizing: border-box;
+			pointer-events: auto;
+
+			.time {
+				font-size: 34rpx;
+				padding: 5rpx 10rpx;
+				font-weight: bold;
+			}
+			.distance {
+				font-size: 28rpx;
+				padding: 5rpx 10rpx;
+			}
+		}
+	}
+
+	/* 可拉长容器 */
+	.bottom-drawer {
+		position: absolute;
+		bottom: 100rpx;
+		left: 0;
+		width: 100%;
+		border-top-left-radius: 16px;
+		border-top-right-radius: 16px;
+		box-sizing: border-box;
+		pointer-events: auto;
+		overflow: hidden;
+		transition: height 0.3s ease;
+		pointer-events: auto;
+
+		/* 拖拽把手 */
+		.drawer-handle {
+			width: 100%;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			box-sizing: border-box;
+			height: 40rpx;
+			background-color: transparent;
+			pointer-events: auto;
+
+			&::after {
+				content: '';
+				width: 40px;
+				height: 4px;
+				background: #e5e5e5;
+				border-radius: 2px;
+			}
+		}
+
+		/* 抽屉头部 */
+		.drawer-header {
+			width: 100%;
+			height: 220rpx;
+			box-sizing: border-box;
+			background: linear-gradient(to top, #f7f7f7, rgba(247, 247, 247, 0));
+			position: relative;
+			pointer-events: auto;
+
+			.content {
+				position: absolute;
+				bottom: 10rpx;
+				left: 20rpx;
+				right: 20rpx;
+				font-size: 28rpx;
+				background-color: #fff;
+				box-sizing: border-box;
+				height: 220rpx;
+				margin: 0 auto;
+				border-radius: 20rpx;
+				display: flex;
+				flex-direction: column;
+				padding: 20rpx;
+				pointer-events: auto;
+
+				.title {
+					font-size: 32rpx;
+					font-weight: 500;
+				}
+
+				.steps {
+					box-sizing: border-box;
+					border-bottom: 1px solid #efefef;
+					display: flex;
+					flex-direction: row;
+					align-items: center;
+					justify-content: flex-start;
+					flex-wrap: wrap;
+					width: 100%;
+					padding: 20rpx 0;
+					border-bottom: 1px solid #efefef;
+					gap: 15rpx;
+
+					.icon {
+						width: 32rpx;
+						height: 32rpx;
+					}
+
+					.subway,
+					.bus,
+					.rail {
+						flex: 1;
+						font-size: 24rpx;
+						border-radius: 10rpx;
+						box-sizing: border-box;
+						font-weight: bold;
+						line-height: 40rpx;
+						min-width: 150rpx;
+						max-width: 60%;
+						text-align: center;
+					}
+
+					.subway {
+						background: #80be7f;
+						color: #fff;
+					}
+
+					.bus {
+						background: #f1fcf6;
+						border: 1rpx solid #4fb382;
+						color: #4fb382;
+					}
+
+					.rail {
+						background: #2753b6;
+						color: #fff;
+						display: flex;
+						align-items: center;
+						justify-content: center;
+						gap: 5rpx;
+
+						.icon {
+							width: 24rpx;
+							height: 24rpx;
+						}
+					}
+				}
+
+				.info {
+					display: flex;
+					flex-direction: row;
+					align-items: center;
+					color: #656565;
+					font-size: 24rpx;
+					padding: 20rpx 10rpx;
+
+					:not(:last-child) {
+						margin-right: 10rpx;
+						border-right: 1rpx solid #878787;
+						padding-right: 10rpx;
+					}
+				}
+			}
+		}
+
+		/* 抽屉内容区 */
+		.drawer-content {
+			width: 100%;
+			height: calc(100% - 40rpx - 200rpx);
+			box-sizing: border-box;
+			padding: 40rpx;
+			pointer-events: auto;
+			background-color: #fff;
+		}
+	}
+
+	.fix-bottom {
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		height: 100rpx;
+		background-color: #fff;
+		pointer-events: auto;
+	}
+}

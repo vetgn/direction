@@ -1,0 +1,85 @@
+<!-- 地址 -->
+<view class="address">
+	<view class="address-left">
+		<!-- 起始地址 -->
+		<view class="address-left-start" data-type="startPoint" bindtap="onChooseLocation">{{startPoint.name || '请选择起始地址'}}</view>
+		<!-- 结束地址 -->
+		<view class="address-left-end" data-type="endPoint" bindtap="onChooseLocation">{{endPoint.name || '请选择终点地址'}}</view>
+	</view>
+	<!-- 右侧功能 -->
+	<view class="address-right">
+		<!-- 添加途径点 -->
+		<!-- <van-icon name="plus" custom-class="sort-icon" wx:if="{{selectTravel === 'driving'}}" /> -->
+		<!-- 交换途径点 -->
+		<van-icon name="sort" custom-class="sort-icon" bind:tap="onSwapPoints" />
+	</view>
+</view>
+<!-- 出行方式 -->
+<view class="travel">
+	<view
+	 class="travel-item {{selectTravel == item.value ? 'active' : ''}}"
+	 wx:for="{{travelList}}"
+	 wx:key="value"
+	 data-item="{{item}}"
+	 bind:tap="changeTravel"
+	>{{item.name}}
+	</view>
+</view>
+<!-- 公交地铁 -->
+<view class="transit-policy" wx:if="{{selectTravel === 'transit'}}">
+	<block wx:if="{{!isRAIL}}">
+		<view class="time" bindtap="onShowPicker">{{timeString}}</view>
+		<view
+		 class="item {{selectTransitPolicy == item.value ? 'active' : ''}}"
+		 wx:for="{{transitList}}"
+		 wx:key="value"
+		 data-item="{{item}}"
+		 bind:tap="changeTransitPolicy"
+		>{{item.name}}
+		</view>
+	</block>
+	<block wx:else>
+		<!-- 1. 顶部日期导航栏：模拟图示效果 -->
+		<view class="date-nav">
+			<view class="date-nav-item {{canPrevDay ? 'active' : ''}}" bindtap="onPrevDay">前一天</view>
+			<view class="date-nav-item current" bindtap="onShowCalendar">{{currentDateText}}</view>
+			<view class="date-nav-item active" bindtap="onNextDay">后一天</view>
+		</view>
+
+		<!-- 2. 日历弹出层 -->
+		<van-calendar
+		 type="single"
+		 show="{{showCalendarPopup}}"
+		 default-date="{{currentDateTimestamp}}"
+		 min-date="{{calendarMinDate}}"
+		 max-date="{{calendarMaxDate}}"
+		 bind:confirm="onCalendarConfirm"
+		 bind:close="onCloseCalendar"
+		 color="#07c160"
+		/>
+	</block>
+</view>
+<van-popup
+ show="{{showTimePicker}}"
+ position="bottom"
+ custom-style="height: 40%;"
+ round
+ close-on-click-overlay
+ bind:close="onClosePicker"
+>
+	<view class="picker">
+		<view class="picker-title">
+			<view class="now" bindtap="onTimenow">现在出发</view>
+			<view class="confirm" bindtap="onTimeConfirm">确认</view>
+		</view>
+		<van-datetime-picker
+		 type="datetime"
+		 value="{{timeValue}}"
+		 min-date="{{minDate}}"
+		 show-toolbar="{{false}}"
+		 formatter="{{ formatter }}"
+		 bindinput="onTimeChange"
+		/>
+	</view>
+</van-popup>
+

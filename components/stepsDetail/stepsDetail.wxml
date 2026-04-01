@@ -1,0 +1,125 @@
+<view class="main">
+	<!-- 起点 -->
+	<view class="start">
+		<view class="point">
+			<view class="icon green" />
+		</view>
+		<text>{{startPoint.name}}</text>
+	</view>
+	<!-- 中间点 -->
+	<block wx:for="{{handleData}}" wx:key="id" wx:for-key="id">
+		<!-- 步行点 -->
+		<view class="walking" wx:if="{{item.mode == 'WALKING'}}">
+			<image class="icon" src="{{prefixUrl + 'icon/icon_e3fb6e21dd354a2d8d0983b28ec684e7_peoper1.png'}}" />
+			<text>步行{{item.distance}} {{item.duration}}分钟</text>
+		</view>
+		<!-- 地铁点 || 公交点 -->
+		<view class="subway" wx:if="{{item.mode == 'SUBWAY' || item.mode == 'BUS'}}">
+			<!-- 左侧线路 -->
+			<view class="line">
+				<!-- 起点 -->
+				<view class="line-start">
+					<!-- 地铁图标 -->
+					<image class="icon" wx:if="{{item.mode == 'SUBWAY'}}" src="{{prefixUrl + 'icon/icon_96a626559b2f41e4b736fc183ac841a2_train-line.png'}}" />
+					<!-- 公交图标 -->
+					<image class="icon" wx:if="{{item.mode == 'BUS'}}" src="{{prefixUrl + 'icon/icon_8bf422ff7c564f68b40e3170e1834ec8_bus (3).png'}}" />
+				</view>
+				<view class="line-line {{item.mode == 'BUS' ? 'bus' : ''}}">
+					<!-- 线路上的点 -->
+					<block wx:if="{{fold[item.id]}}">
+						<view
+						 class="line-line-item {{item.mode == 'BUS' ? 'bus' : ''}}"
+						 wx:for="{{item.stationList}}"
+						 wx:key="id"
+						 style="bottom: {{(index + 1) * 45}}rpx;"
+						>
+							<view class="icon" />
+						</view>
+					</block>
+				</view>
+				<!-- 终点 -->
+				<view class="line-end">
+					<view class="icon {{item.mode == 'BUS' ? 'bus' : ''}}" />
+				</view>
+			</view>
+			<!-- 右侧信息 -->
+			<view class="info">
+				<text class="info-start">{{item.geton}}</text>
+				<view class="info-body">
+					<view class="title {{item.mode == 'BUS' ? 'bus' : ''}}">{{item.title}}</view>
+					<text class="destination">{{item.destination}}</text>
+					<text>{{item.start_time}}</text>
+					<text>{{item.end_time}}</text>
+				</view>
+				<!-- 折叠箭头 -->
+				<view class="info-fun" data-id="{{item.id}}" bindtap="toggleFold">
+					<text class="station-count">{{item.station_count}}</text>
+					<text>{{item.duration}}</text>
+					<van-icon
+					 class="arrow {{fold[item.id] ? 'transform' : ''}}"
+					 name="arrow-up"
+					 size="14"
+					 color="#7f7f7f"
+					/>
+				</view>
+				<!-- 折叠内容 -->
+				<view class="info-content" wx:if="{{fold[item.id]}}">
+					<view
+					 class="station"
+					 wx:for="{{item.stationList}}"
+					 wx:key="id"
+					 wx:for-item="station"
+					>{{station.title}}
+					</view>
+				</view>
+				<text class="info-end">{{item.getoff}}</text>
+			</view>
+		</view>
+		<!-- 高铁 -->
+		<view class="rail" wx:if="{{item.mode == 'RAIL'}}">
+			<!-- 左侧线路 -->
+			<view class="line">
+				<!-- 起点 -->
+				<view class="line-start">
+					<image class="icon" src="{{prefixUrl + 'icon/icon_0dd3109899ae476eaeec01bc8969898a_12306.png'}}" />
+				</view>
+				<view class="line-line" />
+				<!-- 终点 -->
+				<view class="line-end">
+					<view class="icon" />
+				</view>
+			</view>
+			<!-- 右侧信息 -->
+			<view class="info">
+				<text class="info-start">{{item.geton}}</text>
+				<view class="info-body">
+					<view class="g-name">
+						<image class="icon" src="{{prefixUrl + 'icon/icon_0dd3109899ae476eaeec01bc8969898a_12306.png'}}" />
+						<text class="name">{{item.title}}</text>
+					</view>
+					<view class="g-time">
+						<view class="g-info">
+							<text class="time">{{item.arrive_time}}</text>
+							<text class="title">{{item.geton}}</text>
+						</view>
+						<image class="icon" src="{{prefixUrl + 'icon/icon_c67eb8b7eeb44d889fb1383f03589985_right.png'}}" />
+						<view class="g-info">
+							<text class="time">{{item.departure_time}}</text>
+							<text class="title">{{item.getoff}}</text>
+						</view>
+					</view>
+				</view>
+				<text class="info-time">{{item.duration}}</text>
+				<text class="info-end">{{item.getoff}}</text>
+			</view>
+		</view>
+	</block>
+	<!-- 终点 -->
+	<view class="end">
+		<view class="point">
+			<view class="icon red" />
+		</view>
+		<text>{{endPoint.name}}</text>
+	</view>
+</view>
+

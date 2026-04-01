@@ -1,0 +1,60 @@
+<scroll-view scroll-y class="main" enhanced>
+	<block wx:for="{{simplifyData}}" wx:key="index">
+		<view class="item" wx:if="{{item.mode === 'RAIL'}}" bindtap="onSelectRoute" data-index="{{index}}">
+			<!-- 顶部信息 -->
+			<view class="top">
+				<text class="title">{{item.duration}}</text>
+				<image class="icon" src="{{prefixUrl + 'icon/icon_e3fb6e21dd354a2d8d0983b28ec684e7_peoper1.png'}}" />
+				<text class="distance">{{item.totalDistance_WALKING}}公里</text>
+			</view>
+			<!-- 中间信息 -->
+			<view class="body">
+				<view class="left">
+					<view class="start">
+						<view class="circle green" />
+					</view>
+					<view class="line" />
+					<view class="middle">
+						<image class="icon" src="{{prefixUrl + 'icon/icon_0dd3109899ae476eaeec01bc8969898a_12306.png'}}" />
+					</view>
+					<view class="line" />
+
+					<view class="end">
+						<view class="circle red" />
+					</view>
+				</view>
+				<view class="right">
+					<view class="right-top">
+						<text class="title">去火车站</text>
+						<image class="icon" src="{{prefixUrl + 'icon/icon_e981b9c3905f4daaae1c4426b932fb40_bus.png'}}" />
+						<text class="time">{{item.goTime_RAIL}}分钟</text>
+					</view>
+					<view class="right-body">
+						<view class="g-name">
+							<image class="icon" src="{{prefixUrl + 'icon/icon_0dd3109899ae476eaeec01bc8969898a_12306.png'}}" />
+							<text class="name">{{item.GInfo.title}}</text>
+						</view>
+						<view class="g-time">
+							<view class="g-info">
+								<text class="time">{{item.GInfo.geton.time}}</text>
+								<text class="title">{{item.GInfo.geton.title}}</text>
+							</view>
+							<image class="icon" src="{{prefixUrl + 'icon/icon_c67eb8b7eeb44d889fb1383f03589985_right.png'}}" />
+							<view class="g-info">
+								<text class="time">{{item.GInfo.getoff.time}}</text>
+								<text class="title">{{item.GInfo.getoff.title}}</text>
+							</view>
+						</view>
+					</view>
+					<view class="right-bottom">
+						<text class="title">去目的地</text>
+						<image class="icon" src="{{prefixUrl + 'icon/icon_e981b9c3905f4daaae1c4426b932fb40_bus.png'}}" />
+						<text class="time">{{item.goTime_DEST}}分钟</text>
+					</view>
+				</view>
+			</view>
+		</view>
+	</block>
+	<view class="fill" />
+</scroll-view>
+

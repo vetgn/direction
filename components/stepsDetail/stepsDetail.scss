@@ -1,0 +1,366 @@
+.main {
+	height: 100%;
+	width: 100%;
+	box-sizing: border-box;
+	padding: 0 10rpx;
+
+	.start,
+	.end {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: flex-start;
+		flex-shrink: 0;
+		padding: 30rpx 0;
+
+		.point {
+			width: 40rpx;
+			height: 40rpx;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			flex-shrink: 0;
+			border-radius: 50%;
+			background-color: #fff;
+			margin-right: 30rpx;
+			box-shadow: 0 0 10rpx rgba(0, 0, 0, 0.3);
+
+			.icon {
+				width: 85%;
+				height: 85%;
+				border-radius: 50%;
+
+				&.green {
+					background-color: #01d17b;
+				}
+				&.red {
+					background-color: #fe6555;
+				}
+			}
+		}
+		text {
+			font-size: 30rpx;
+			font-weight: 600;
+		}
+	}
+
+	.walking {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: flex-start;
+		flex-shrink: 0;
+
+		.icon {
+			width: 40rpx;
+			height: 40rpx;
+			margin-right: 30rpx;
+			padding: 30rpx 0;
+		}
+		text {
+			flex: 1;
+			padding: 30rpx 0;
+			font-size: 26rpx;
+			color: #7f7f7f;
+			border-bottom: 1rpx solid #fafafa;
+			border-top: 1rpx solid #fafafa;
+		}
+	}
+
+	.subway {
+		display: flex;
+		flex-direction: row;
+		flex-shrink: 0;
+		box-sizing: border-box;
+		width: 100%;
+		padding: 20rpx 0;
+
+		.line {
+			flex: 1;
+			width: 40rpx;
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-start;
+			align-items: center;
+			box-sizing: border-box;
+			margin-right: 30rpx;
+
+			&-start,
+			&-end {
+				width: 40rpx;
+				height: 40rpx;
+				background-color: #fff;
+				border-radius: 50%;
+				box-shadow: 0 0 6rpx rgba(0, 0, 0, 0.3);
+				box-sizing: border-box;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				flex-shrink: 0;
+
+				.icon {
+					width: 85%;
+					height: 85%;
+					border-radius: 50%;
+				}
+			}
+
+			&-end {
+				.icon {
+					background-color: #81be7f;
+					border-radius: 50%;
+					width: 75%;
+					height: 75%;
+
+					&.bus {
+						background-color: #58c16c;
+					}
+				}
+			}
+
+			&-line {
+				width: 8rpx;
+				height: calc(100% - 40rpx * 2);
+				background-color: #81be7f;
+				position: relative;
+
+				&.bus {
+					background-color: #58c16c;
+				}
+
+				&-item {
+					position: absolute;
+					left: 50%;
+					transform: translateX(-50%);
+					width: 25rpx;
+					height: 25rpx;
+					background-color: #81be7f;
+					border-radius: 50%;
+					display: flex;
+					align-items: center;
+					justify-content: center;
+
+					&.bus {
+						background-color: #58c16c;
+					}
+
+					.icon {
+						width: 65%;
+						height: 65%;
+						border-radius: 50%;
+						background-color: #fff;
+					}
+				}
+			}
+		}
+
+		.info {
+			box-sizing: border-box;
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-start;
+			width: calc(100% - 40rpx);
+			gap: 25rpx;
+
+			&-start,
+			&-end {
+				font-size: 30rpx;
+				font-weight: 600;
+			}
+
+			&-body {
+				display: flex;
+				flex-direction: row;
+				align-items: center;
+				justify-content: flex-start;
+				width: 100%;
+				font-size: 26rpx;
+				color: #7f7f7f;
+				gap: 15rpx;
+
+				.title {
+					color: #fff;
+					background-color: #81be7f;
+					padding: 6rpx;
+					border-radius: 10rpx;
+					white-space: nowrap;
+
+					&.bus {
+						background-color: #58c16c;
+					}
+				}
+
+				.destination {
+					border-right: 1rpx solid #b5b5b5;
+					padding: 0 15rpx;
+					white-space: nowrap;
+				}
+
+				text {
+					white-space: nowrap;
+				}
+			}
+
+			&-fun {
+				font-size: 26rpx;
+				color: #7f7f7f;
+				display: flex;
+				align-items: center;
+				justify-content: flex-start;
+				gap: 15rpx;
+
+				.station-count {
+					border-right: 1rpx solid #b5b5b5;
+					padding: 0 15rpx;
+				}
+
+				.arrow {
+					flex-shrink: 0;
+					transform: rotate(180deg);
+					transition: all 0.3s ease-in-out;
+
+					&.transform {
+						transform: rotate(0deg);
+					}
+				}
+			}
+
+			&-content {
+				display: flex;
+				flex-direction: column;
+				flex: 1;
+				gap: 15rpx;
+				font-size: 27rpx;
+				font-weight: 600;
+			}
+		}
+	}
+	.rail {
+		display: flex;
+		flex-direction: row;
+		flex-shrink: 0;
+		box-sizing: border-box;
+		width: 100%;
+		padding: 20rpx 0;
+
+		.line {
+			flex: 1;
+			width: 40rpx;
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-start;
+			align-items: center;
+			box-sizing: border-box;
+			margin-right: 30rpx;
+
+			&-start,
+			&-end {
+				width: 40rpx;
+				height: 40rpx;
+				background-color: #fff;
+				border-radius: 50%;
+				box-shadow: 0 0 6rpx rgba(0, 0, 0, 0.3);
+				box-sizing: border-box;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				flex-shrink: 0;
+
+				.icon {
+					width: 75%;
+					height: 75%;
+					border-radius: 50%;
+				}
+			}
+
+			&-end {
+				.icon {
+					background-color: #2753b6;
+					border-radius: 50%;
+					width: 75%;
+					height: 75%;
+				}
+			}
+
+			&-line {
+				width: 8rpx;
+				height: calc(100% - 40rpx * 2);
+				background-color: #2753b6;
+			}
+		}
+
+		.info {
+			box-sizing: border-box;
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-start;
+			width: calc(100% - 40rpx);
+			gap: 25rpx;
+
+			&-start,
+			&-end {
+				font-size: 30rpx;
+				font-weight: 600;
+			}
+
+			&-body {
+				background: #f2f3f7;
+				box-sizing: border-box;
+				width: 100%;
+				padding: 20rpx;
+				border-radius: 15rpx;
+				height: 110rpx;
+				display: flex;
+				flex-direction: row;
+
+				.g-name {
+					flex: 1;
+					display: flex;
+					flex-direction: column;
+					align-items: center;
+					border-right: 1rpx solid #dcdcdc;
+
+					.icon {
+						width: 35rpx;
+						height: 35rpx;
+						margin-bottom: 10rpx;
+						flex-shrink: 0;
+					}
+
+					.name {
+						font-size: 26rpx;
+					}
+				}
+				.g-time {
+					flex: 4;
+					display: flex;
+					flex-direction: row;
+					align-items: center;
+					justify-content: space-around;
+
+					.g-info {
+						display: flex;
+						flex-direction: column;
+						align-items: center;
+						gap: 10rpx;
+						font-size: 28rpx;
+
+						.title {
+							color: #696969;
+						}
+					}
+
+					.icon {
+						width: 80rpx;
+						height: 80rpx;
+					}
+				}
+			}
+
+			&-time {
+				font-size: 24rpx;
+				color: #696969;
+			}
+		}
+	}
+}

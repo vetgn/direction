@@ -1,0 +1,29 @@
+<scroll-view scroll-y class="main" enhanced>
+	<view class="item" wx:for="{{simplifyData}}" wx:key="index" bindtap="onSelectRoute" data-index="{{index}}">
+		<!-- 顶部信息 -->
+		<view class="top">
+			<text class="title">{{item.duration}}</text>
+			<image class="icon" src="{{prefixUrl + 'icon/icon_e3fb6e21dd354a2d8d0983b28ec684e7_peoper1.png'}}" />
+			<text class="distance">{{item.totalDistance_WALKING}}公里</text>
+		</view>
+		<!-- 中间信息 -->
+		<view class="middle">
+			<block wx:for="{{item.steps}}" wx:key="index">
+				<!-- 步行 -->
+				<image wx:if="{{item.mode === 'WALKING'}}" class="icon" src="{{prefixUrl + 'icon/icon_8f3b2a5d1fd54db394d6a7c34622583e_peoper2.png'}}" />
+				<!-- 地铁 -->
+				<view class="subway" wx:elif="{{item.mode === 'SUBWAY'}}">{{item.title}}</view>
+				<!-- 公交 -->
+				<view class="bus" wx:elif="{{item.mode === 'BUS'}}">{{item.title}}</view>
+			</block>
+		</view>
+		<!-- 底部信息 -->
+		<view class="bottom">
+			<text>{{item.station_count_all}}站</text>
+			<text>{{item.price}}元</text>
+			<text>{{item.start_geton}}</text>
+		</view>
+	</view>
+	<view class="fill"></view>
+</scroll-view>
+

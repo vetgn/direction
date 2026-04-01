@@ -1,0 +1,130 @@
+<map
+ class="map"
+ id="myMap"
+ longitude="{{centerLongitude}}"
+ latitude="{{centerLatitude}}"
+ scale="14"
+ show-location
+ polyline="{{polyline}}"
+ markers="{{markers}}"
+ include-padding="{{includePadding}}"
+ enable-scroll="{{!transitMapMove}}"
+/>
+
+<view class="main {{switchTransitMap ? ' transparent' : ''}}">
+	<block wx:if="{{!switchTransitMap}}">
+		<!-- 原有内容保持不变 -->
+		<view class="nav-bar" style="padding-top: {{statusBarHeight}}px;">
+			<view class="back" bind:tap="navBack">
+				<image class="icon" src="https://cdn.njyfkj.cn/files/2025/202506/20250626/202506261554250071938143797733101568.png" />
+			</view>
+			<view class="nav-bar-center">
+				路线规划
+			</view>
+		</view>
+		<view class="top">
+			<directionTop
+			 startPoint="{{startPoint}}"
+			 endPoint="{{endPoint}}"
+			 selectTravel="{{selectTravel}}"
+			 travelList="{{travelList}}"
+			 transitList="{{transitList}}"
+			 selectTransitPolicy="{{selectTransitPolicy}}"
+			 departure_time="{{departure_time}}"
+			 isRAIL="{{vehicleTypeIsRAIL}}"
+			 bindchangeTravel="changeTravel"
+			 bindswapPoints="onSwapPoints"
+			 bindchooseLocation="onChooseLocation"
+			 bindchangeTransitPolicy="changeTransitPolicy"
+			 bindchangeDepartureTime="changeDepartureTime"
+			/>
+		</view>
+		<view class="middle">
+			<view class="mask" wx:if="{{showMask}}">{{maskTitle}}</view>
+			<transit_noRAIL wx:if="{{selectTravel == 'transit' && !vehicleTypeIsRAIL}}" data="{{originalRoutes}}" bindselectRoute="onSelectRoute" />
+			<transit_RAIL wx:elif="{{selectTravel == 'transit' && vehicleTypeIsRAIL}}" data="{{originalRoutes}}" bindselectRoute="onSelectRoute" />
+		</view>
+		<block wx:if="{{!showMask && selectTravel !== 'transit' }}">
+			<view class="bottom-mask" />
+			<view class="bottom">
+				<view class="driving" wx:if="{{selectTravel == 'driving'}}">
+					<drivingProgram data="{{originalRoutes}}" bindchangeRoute="onChangeRoute" />
+				</view>
+				<view class="walking" wx:if="{{selectTravel == 'walking' || selectTravel == 'bicycling'}}">
+					<view class="time">{{originalRoutes.duration}}</view>
+					<view class="distance">{{originalRoutes.distance}}公里</view>
+				</view>
+			</view>
+		</block>
+		<block wx:if="{{!showMask && selectTravel !== 'transit'}}">
+			<view class="flush" bind:tap="flushRoute">
+				<van-icon name="replay" size="24" />
+			</view>
+			<view class="location" bind:tap="returnLocation">
+				<view class="circle1">
+					<view class="circle2">
+						<view class="circle3" />
+					</view>
+				</view>
+			</view>
+		</block>
+	</block>
+	<block wx:else>
+		<!-- 导航栏（透明） -->
+		<view class="nav-bar transparent" style="padding-top: {{statusBarHeight}}px;">
+			<view class="back" bind:tap="backTransit">
+				<image class="icon" src="https://cdn.njyfkj.cn/files/2025/202506/20250626/202506261554250071938143797733101568.png" />
+			</view>
+		</view>
+
+		<!-- 底部抽屉容器（公交地铁路线） -->
+		<view
+		 class="bottom-drawer"
+		 style="height: {{drawerHeight}}px; "
+		 bindtouchstart="onDrawerTouchStart"
+		 bindtouchmove="onDrawerTouchMove"
+		 bindtouchend="onDrawerTouchEnd"
+		>
+			<!-- 拖拽把手 -->
+			<view class="drawer-handle" />
+
+			<!-- 抽屉头部（路线概览） -->
+			<view class="drawer-header">
+				<view class="content">
+					<view class="title">{{selectTransitRoute.duration}}</view>
+					<!-- 路线步骤 -->
+					<view class="steps">
+						<block wx:for="{{selectTransitRoute.easeSteps}}" wx:key="stepId">
+							<!-- 步行 -->
+							<image wx:if="{{item.mode === 'WALKING'}}" class="icon" src="{{prefixUrl + 'icon/icon_8f3b2a5d1fd54db394d6a7c34622583e_peoper2.png'}}" />
+							<!-- 地铁 -->
+							<view class="subway" wx:elif="{{item.mode === 'SUBWAY'}}">{{item.title}}</view>
+							<!-- 公交 -->
+							<view class="bus" wx:elif="{{item.mode === 'BUS'}}">{{item.title}}</view>
+							<!-- 高铁 -->
+							<view class="rail" wx:elif="{{item.mode === 'RAIL'}}">
+								<image class="icon" src="{{prefixUrl + 'icon/icon_ac4d6b786add42ffb0b302aae7548239_12306 (1).png'}}" />
+								<text>{{item.title}}</text>
+							</view>
+						</block>
+					</view>
+					<!-- 非高铁——距离 -->
+					<view class="info" wx:if="{{!vehicleTypeIsRAIL}}">
+						<text>{{selectTransitRoute.station_count_all}}站</text>
+						<text>步行{{selectTransitRoute.totalDistance_WALKING}}公里</text>
+						<text>{{selectTransitRoute.price}}元</text>
+					</view>
+				</view>
+			</view>
+
+			<!-- 抽屉内容区 -->
+			<scroll-view class="drawer-content" scroll-y="true">
+				<stepsDetail data="{{selectTransitRoute}}" startPoint="{{startPoint}}" endPoint="{{endPoint}}" />
+			</scroll-view>
+		</view>
+
+		<!-- 底部 -->
+		<view class="fix-bottom" />
+	</block>
+</view>
+

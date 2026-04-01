@@ -1,0 +1,10 @@
+{
+  "usingComponents": {
+    "van-icon": "@vant/weapp/icon/index",
+    "drivingProgram": "./components/drivingProgram/drivingProgram",
+    "directionTop": "./components/directionTop/directionTop",
+    "transit_noRAIL": "./components/transit_noRAIL/transit_noRAIL",
+    "transit_RAIL": "./components/transit_RAIL/transit_RAIL",
+    "stepsDetail": "./components/stepsDetail/stepsDetail"
+  }
+}
